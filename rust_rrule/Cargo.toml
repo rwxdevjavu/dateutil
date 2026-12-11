@@ -1,0 +1,17 @@
+[package]
+name = "rust-rrule"
+version = "0.1.0"
+edition = "2021"
+description = "A PyO3 port of dateutil.rrule"
+license = "BSD-3-Clause"
+
+[lib]
+name = "rust_rrule"
+crate-type = ["cdylib"]
+
+[dependencies]
+pyo3 = { version = "0.30", features = ["extension-module", "py-clone"] }
+
+[profile.release]
+lto = "thin"
+codegen-units = 1
